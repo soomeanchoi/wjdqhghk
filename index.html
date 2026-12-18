@@ -25,7 +25,7 @@ button,input,select,textarea{font:inherit}
 .in{min-height:44px;padding:0 12px;border:1px solid #B9B6AC;border-radius:8px;font:inherit;background:#fff;color:#1B1F24;width:100%;outline:none}
 .in:focus,textarea:focus,select:focus{border-color:#7D9BC8;box-shadow:0 0 0 3px #E5EDFB}
 .btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #1D5FD1;background:#1D5FD1;color:#fff;font:inherit;font-weight:500;cursor:pointer;white-space:nowrap}
-.btn:hover{filter:brightness(.96)}.btn.secondary{background:#fff;color:#334155;border-color:#C9C6BD}.btn.small{min-height:34px;padding:0 12px;font-size:12px}
+.btn:hover{filter:brightness(.96)}.btn.danger{background:#fff;color:#B42318;border-color:#E7B5B1}.btn.danger:hover{background:#FFF1F0}.btn.secondary{background:#fff;color:#334155;border-color:#C9C6BD}.btn.small{min-height:34px;padding:0 12px;font-size:12px}
 h1{font-size:24px;line-height:1.35;font-weight:700}
 h2{font-size:16px;font-weight:700}
 .mut{color:var(--muted);font-size:12px}
@@ -37,7 +37,7 @@ h2{font-size:16px;font-weight:700}
 .chip{display:inline-flex;align-items:center;padding:5px 13px;border:1px solid #B9B6AC;border-radius:999px;background:#fff;font-size:13px;cursor:pointer}
 .chip.on{background:#1B1F24;color:#fff;border-color:#1B1F24}
 .table-card{padding:0;overflow-x:auto}
-.row{display:grid;grid-template-columns:2fr 1.15fr 1.05fr 1.35fr .8fr 1.45fr;gap:12px;align-items:center;padding:14px 20px;border-top:1px solid #E6E4DD;min-width:1020px}
+.row{display:grid;grid-template-columns:2fr .9fr 1.1fr 1fr 1.25fr .85fr 1.35fr .55fr;gap:12px;align-items:center;padding:14px 20px;border-top:1px solid #E6E4DD;min-width:1020px}
 .row.h{border-top:0;font-size:12px;color:#5B6470;font-weight:500}
 .row a{color:#1D5FD1;font-weight:500;text-decoration:none;cursor:pointer}
 .row a:hover{text-decoration:underline}
@@ -86,6 +86,7 @@ h2{font-size:16px;font-weight:700}
 .ai-card textarea,.ai-card select{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;background:#fff;min-height:110px;resize:vertical}
 .ai-card select{min-height:42px}
 .ai-result{background:#F6F8FB;border:1px solid #DCE3ED;border-radius:9px;padding:14px;white-space:normal;line-height:1.7;font-size:13px;min-height:48px}
+#aiHandoverResult{white-space:pre-line;}
 .ai-extract-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ai-extract-item{background:#fff;border:1px solid #E1E5EB;border-radius:8px;padding:11px 12px;min-width:0}
 .ai-extract-item.full{grid-column:1/-1}
@@ -113,6 +114,7 @@ h2{font-size:16px;font-weight:700}
     <a data-view="projects" class="on" onclick="setView('projects')">▤　사업·계약</a>
     <a data-view="timeline" onclick="setView('timeline')">◷　전체 타임라인</a>
     <a data-view="vendors" onclick="setView('vendors')">▣　업체</a>
+    <a data-view="knowledge" onclick="setView('knowledge')">▧　업무 메모·특이사항</a>
     <div class="nav-label">KNOWLEDGE</div>
     <a data-view="handover" onclick="setView('handover')">☷　Q&amp;A 인수인계</a>
     <a data-view="ai" onclick="setView('ai')">✦　AI 업무도우미</a>
@@ -148,33 +150,61 @@ const seed=[
 ]}
 ];
 let projects=JSON.parse(localStorage.getItem("aiStrategyHistory")||"null")||seed;
+
+const dept2027Contracts=[{"importKey":"dept2027_01","id":20270001,"name":"2027년 웹방화벽 유지관리 용역","vendor":"(주)제이원시스","contractAmount":3972000,"start":"2027.01.01","end":"2027.12.31","status":"계약 예정","category":"정보보안","owner":"정인아","supervisorGrade":"일반7급","supervisorName":"정인아","paymentCycle":"분기별","team":"AI전략팀","budgetAccount":"수선유지비","note":"","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 웹방화벽 유지관리 용역입니다."},{"importKey":"dept2027_02","id":20270002,"name":"2027년 홈페이지 유지관리 용역","vendor":"(주)지캠프","contractAmount":25000000,"start":"2027.01.01","end":"2027.12.31","status":"계약 예정","category":"시스템 운영","owner":"정인아","supervisorGrade":"일반7급","supervisorName":"정인아","paymentCycle":"분기별","team":"AI전략팀","budgetAccount":"수선유지비","note":"","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 홈페이지 유지관리 용역입니다."},{"importKey":"dept2027_03","id":20270003,"name":"2027년 전산실 통합 유지관리 용역","vendor":"미정","contractAmount":41347000,"start":"2027.01.01","end":"2027.12.31","status":"계약 예정","category":"인프라","owner":"김민희","supervisorGrade":"일반7급","supervisorName":"김민희","paymentCycle":"분기별","team":"AI전략팀","budgetAccount":"수선유지비","note":"계약업체 미정","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 전산실 통합 유지관리 용역입니다."},{"importKey":"dept2027_04","id":20270004,"name":"2027년 방화벽시스템 유지관리 용역","vendor":"주식회사 스페이스앤씨(원본 확인 권장)","contractAmount":21750000,"start":"2027.01.01","end":"2027.12.31","status":"계약 예정","category":"정보보안","owner":"김민희","supervisorGrade":"일반7급","supervisorName":"김민희","paymentCycle":"분기별","team":"AI전략팀","budgetAccount":"수선유지비","note":"업체명은 이미지에서 일부 글자가 겹쳐 보여 원본 엑셀 확인 권장","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 방화벽시스템 유지관리 용역입니다."},{"importKey":"dept2027_05","id":20270005,"name":"2027년 망연계 솔루션 유지관리 용역","vendor":"(주)제이원시스","contractAmount":4656000,"start":"2027.01.01","end":"2027.12.31","status":"계약 예정","category":"정보보안","owner":"김민희","supervisorGrade":"일반7급","supervisorName":"김민희","paymentCycle":"분기별","team":"AI전략팀","budgetAccount":"수선유지비","note":"","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 망연계 솔루션 유지관리 용역입니다."},{"importKey":"dept2027_06","id":20270006,"name":"2027년 접속기록 솔루션 유지보수 용역","vendor":"나우시큐리티","contractAmount":5412000,"start":"2027.01.01","end":"2027.12.31","status":"계약 예정","category":"정보보안","owner":"김민희","supervisorGrade":"일반7급","supervisorName":"김민희","paymentCycle":"분기별","team":"AI전략팀","budgetAccount":"수선유지비","note":"","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 접속기록 솔루션 유지보수 용역입니다."},{"importKey":"dept2027_07","id":20270007,"name":"2027년 백본시스템 유지보수 용역","vendor":"(주)우리엔아이에스","contractAmount":15576000,"start":"2027.01.01","end":"2027.12.31","status":"계약 예정","category":"인프라","owner":"이다운","supervisorGrade":"일반7급","supervisorName":"이다운","paymentCycle":"분기별","team":"AI전략팀","budgetAccount":"수선유지비","note":"","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 백본시스템 유지보수 용역입니다."},{"importKey":"dept2027_08","id":20270008,"name":"2027년 PC 유지보수 용역","vendor":"주식회사 픽스라인","contractAmount":13984000,"start":"2027.01.01","end":"2027.12.31","status":"계약 예정","category":"시스템 운영","owner":"이다운","supervisorGrade":"일반7급","supervisorName":"이다운","paymentCycle":"분기별","team":"AI전략팀","budgetAccount":"수선유지비","note":"","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 PC 유지보수 용역입니다."},{"importKey":"dept2027_09","id":20270009,"name":"2027년 랜섬웨어 방지 솔루션 유지보수 용역","vendor":"주식회사 비즈엠티","contractAmount":3600000,"start":"2027.01.01","end":"2027.12.31","status":"계약 예정","category":"정보보안","owner":"이다운","supervisorGrade":"일반7급","supervisorName":"이다운","paymentCycle":"분기별","team":"AI전략팀","budgetAccount":"수선유지비","note":"","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 랜섬웨어 방지 솔루션 유지보수 용역입니다."},{"importKey":"dept2027_10","id":20270010,"name":"2027년 항온항습기 유지보수 용역","vendor":"(주)에이알","contractAmount":1440000,"start":"2027.01.01","end":"2027.12.31","status":"계약 예정","category":"인프라","owner":"이다운","supervisorGrade":"일반7급","supervisorName":"이다운","paymentCycle":"분기별","team":"AI전략팀","budgetAccount":"수선유지비","note":"","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 항온항습기 유지보수 용역입니다."},{"importKey":"dept2027_11","id":20270011,"name":"UPS 유지관리","vendor":"부청에너지 주식회사","contractAmount":1650000,"start":"2027.01.01","end":"2027.12.31","status":"계약 예정","category":"인프라","owner":"이다운","supervisorGrade":"일반7급","supervisorName":"이다운","paymentCycle":"반기별","team":"AI전략팀","budgetAccount":"수선유지비","note":"신규","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 UPS 유지관리 계약입니다."},{"importKey":"dept2027_12","id":20270012,"name":"2027년 차세대 문화스포츠 시스템 유지관리","vendor":"(주)니트로아이","contractAmount":23787000,"start":"2027.01.01","end":"2027.12.31","status":"계약 예정","category":"시스템 운영","owner":"최수민","supervisorGrade":"일반7급","supervisorName":"최수민","paymentCycle":"월별","team":"AI전략팀","budgetAccount":"수선유지비","note":"","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 차세대 문화스포츠 시스템 유지관리 계약입니다."},{"importKey":"dept2027_13","id":20270013,"name":"2027년 상반기 문화스포츠 운영시스템 유지관리 용역","vendor":"(주)대양씨아이에스","contractAmount":15960000,"start":"2027.01.01","end":"2027.06.30","status":"계약 예정","category":"시스템 운영","owner":"최수민","supervisorGrade":"일반7급","supervisorName":"최수민","paymentCycle":"분기별","team":"AI전략팀","budgetAccount":"수선유지비","note":"","summary":"2027년도 부서별 연간 계약 예정 목록에 포함된 상반기 문화스포츠 운영시스템 유지관리 용역입니다."}];
+const deletedImportedKeys = new Set(JSON.parse(localStorage.getItem("aiStrategyDeletedImports")||"[]"));
+let dept2027Imported=false;
+for(const item of dept2027Contracts){
+ if(!deletedImportedKeys.has(item.importKey) && !projects.some(p=>p.importKey===item.importKey)){
+  projects.push({...item,events:[]});
+  dept2027Imported=true;
+ }
+}
+if(dept2027Imported) localStorage.setItem("aiStrategyHistory",JSON.stringify(projects));
+
 let currentView="projects",activeId=null,searchTerm="",categoryFilter="전체";
+let knowledgeNotes=JSON.parse(localStorage.getItem("aiStrategyKnowledgeNotes")||"[]");
+function saveKnowledgeNotes(){localStorage.setItem("aiStrategyKnowledgeNotes",JSON.stringify(knowledgeNotes))}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const allEvents=()=>projects.flatMap(p=>p.events.map(e=>({...e,project:p.name,projectId:p.id,vendor:p.vendor}))).sort((a,b)=>b.date.localeCompare(a.date));
 function save(){localStorage.setItem("aiStrategyHistory",JSON.stringify(projects))}
 function toast(msg){let t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
-function badge(s){if(["진행중","진행 중","클라우드"].includes(s))return "info";if(["종료","종료 예정"].includes(s))return "gray";if(["증빙 확인","문서 확인"].includes(s))return "ok";if(["확인 필요","들은 이야기"].includes(s))return "hear";return "gray"}
+function badge(s){if(["진행중","진행 중","클라우드"].includes(s))return "info";if(["종료","종료 예정","계약 예정"].includes(s))return "gray";if(["증빙 확인","문서 확인"].includes(s))return "ok";if(["확인 필요","들은 이야기"].includes(s))return "hear";return "gray"}
 function setView(v){currentView=v;activeId=null;document.querySelectorAll(".side a[data-view]").forEach(a=>a.classList.toggle("on",a.dataset.view===v));render()}
-function onSearch(v){searchTerm=v;if(currentView==="projects"&&!activeId){let table=document.querySelector(".table-card");if(table){table.innerHTML=`<div class="row h"><div>사업·계약명</div><div>업체</div><div>담당자</div><div>기간</div><div>상태</div><div>알아둘 것</div></div>${projectRows()}`;}}else{render()}}
-function matches(p){let hay=[p.name,p.vendor,p.category,p.summary,...p.events.map(e=>e.title+" "+e.body+" "+e.date)].join(" ").toLowerCase();return hay.includes(searchTerm.toLowerCase())&&(categoryFilter==="전체"||p.category===categoryFilter)}
-function projectRows(){let rows=projects.filter(matches);return rows.length?rows.map(p=>`<div class="row"><a onclick="openProject(${p.id})">${esc(p.name)}</a><div>${esc(p.vendor)}</div><div>${esc(p.owner||"담당자 확인 필요")}</div><div>${esc(p.start)} ~ ${esc(p.end)}</div><div><span class="badge ${badge(p.status)}">${esc(p.status)}</span></div><div>${p.events.some(e=>e.certainty==="확인 필요")?'<span class="badge hear">확인 필요 기록 있음</span>':'<span class="badge ok">이력 정리 중</span>'}</div></div>`).join(""):'<div class="empty">검색 결과가 없습니다.</div>'}
+function onSearch(v){searchTerm=v;if(currentView==="projects"&&!activeId){let table=document.querySelector(".table-card");if(table){table.innerHTML=`<div class="row h"><div>사업·계약명</div><div>계약금액</div><div>업체</div><div>담당자</div><div>기간</div><div>상태</div><div>알아둘 것</div><div>관리</div></div>${projectRows()}`;}}else{render()}}
+function matches(p){let noteText=knowledgeNotes.filter(n=>String(n.projectId)===String(p.id)).map(n=>n.title+" "+n.content+" "+n.followup).join(" ");let hay=[p.name,p.vendor,p.category,p.summary,noteText,...p.events.map(e=>e.title+" "+e.body+" "+e.date)].join(" ").toLowerCase();return hay.includes(searchTerm.toLowerCase())&&(categoryFilter==="전체"||p.category===categoryFilter)}
+function projectRows(){let rows=projects.filter(matches);return rows.length?rows.map(p=>`<div class="row"><a onclick="openProject(${p.id})">${esc(p.name)}</a><div>${p.contractAmount?Number(p.contractAmount).toLocaleString("ko-KR")+"원":"-"}</div><div>${esc(p.vendor||"미확인")}</div><div>${esc(p.owner||"담당자 확인 필요")}</div><div>${esc(p.start)} ~ ${esc(p.end)}</div><div><span class="badge ${badge(p.status)}">${esc(p.status)}</span></div><div>${p.events.some(e=>e.certainty==="확인 필요")?'<span class="badge hear">확인 필요 기록 있음</span>':'<span class="badge ok">이력 정리 중</span>'}</div><div><button class="btn danger small" onclick="deleteProject(${p.id});event.stopPropagation()">삭제</button></div></div>`).join(""):'<div class="empty">검색 결과가 없습니다.</div>'}
 function pageTitle(title,sub=""){return `<div><h1>${title}</h1>${sub?`<p class="mut" style="margin-top:5px">${sub}</p>`:""}</div>`}
 function renderList(){let events=allEvents();let expiring=projects.filter(p=>p.end!=="운영 중"&&p.end.includes("2026")).length;let pending=events.filter(e=>e.certainty==="확인 필요").length;let month=events.filter(e=>e.date.startsWith("2026.12")).length;
 let cats=["전체",...new Set(projects.map(p=>p.category))];
-$("#view").innerHTML=pageTitle("사업·계약","사업의 시작부터 운영까지, 업무의 맥락과 경험을 차곡차곡 기록합니다.")+
+$("#view").innerHTML=pageTitle("사업·계약","사업의 시작부터 운영까지, 업무의 맥락과 경험을 차곡차곡 기록합니다.")+`<div class="mut" style="margin:8px 0 14px;padding:10px 12px;background:#F6F8FB;border-radius:8px">2027년도 부서별 연간 계약 예정표에서 화면에 보이는 13건을 등록했습니다. 표의 부서 합계는 188,934,000원이며, 캡처에 보이지 않는 나머지 항목은 추가 확인이 필요합니다.</div>`+
 `<div class="stats"><div class="card stat"><div class="mut">종료·갱신 확인 대상</div><strong>${expiring}건</strong></div><div class="card stat"><div class="mut">확인 필요 기록</div><strong>${pending}건</strong></div><div class="card stat"><div class="mut">이번 달 새 기록</div><strong>${month}건</strong></div></div>
 <div class="chips">${cats.map(c=>`<button class="chip ${categoryFilter===c?"on":""}" onclick="categoryFilter='${esc(c)}';render()">${esc(c)}</button>`).join("")}</div>
-<div class="card table-card"><div class="row h"><div>사업·계약명</div><div>업체</div><div>담당자</div><div>기간</div><div>상태</div><div>알아둘 것</div></div>${projectRows()}</div>
+<div class="card table-card"><div class="row h"><div>사업·계약명</div><div>계약금액</div><div>업체</div><div>담당자</div><div>기간</div><div>상태</div><div>알아둘 것</div><div>관리</div></div>${projectRows()}</div>
 <div class="mut">총 ${projects.length}개 사업 · 사업명을 선택하면 상세 이력과 타임라인을 확인할 수 있습니다.</div>`}
 function renderHome(){let ev=allEvents();$("#view").innerHTML=pageTitle("AI전략팀 업무 아카이브","담당자가 바뀌어도 업무의 맥락과 과거 의사결정이 이어지도록 기록합니다.")+
 `<div class="stats"><div class="card stat"><div class="mut">등록된 사업</div><strong>${projects.length}건</strong></div><div class="card stat"><div class="mut">누적 업무 기록</div><strong>${ev.length}건</strong></div><div class="card stat"><div class="mut">확인 필요 기록</div><strong>${ev.filter(e=>e.certainty==="확인 필요").length}건</strong></div></div>
 <div class="card"><h2 style="margin-bottom:14px">최근 업무 기록</h2>${ev.slice(0,6).map(e=>`<div class="ev"><div class="mut">${esc(e.date)}</div><div><b>${esc(e.title)}</b><div class="mut">${esc(e.project)} · ${esc(e.source)}</div></div></div>`).join("")}</div>`}
 function renderDetail(){let p=projects.find(x=>x.id===activeId);if(!p){activeId=null;return renderList()}let ev=[...p.events].sort((a,b)=>b.date.localeCompare(a.date));
 $("#view").innerHTML=`<div class="mut"><a onclick="activeId=null;render()" style="color:#1D5FD1;cursor:pointer">사업·계약</a> / ${esc(p.name)}</div>
-<div class="detail-title"><h1>${esc(p.name)}</h1><span class="badge ${badge(p.status)}">${esc(p.status)}</span><div style="margin-left:auto;display:flex;gap:8px"><button class="btn secondary" onclick="openProjectModal(${p.id})">사업 정보 수정</button><button class="btn" onclick="openMemoModal(${p.id})">＋ 기록 추가</button></div></div>
-<div class="card"><div class="info-grid"><div><div class="mut">업체</div>${esc(p.vendor)}</div><div><div class="mut">계약·사업 기간</div>${esc(p.start)} ~ ${esc(p.end)}</div><div><div class="mut">사업 분야</div>${esc(p.category)}</div><div><div class="mut">담당자</div>${esc(p.owner||"미등록")}</div></div></div>
+<div class="detail-title"><h1>${esc(p.name)}</h1><span class="badge ${badge(p.status)}">${esc(p.status)}</span><div style="margin-left:auto;display:flex;gap:8px"><button class="btn secondary" onclick="openProjectModal(${p.id})">사업 정보 수정</button><button class="btn" onclick="openMemoModal(${p.id})">＋ 기록 추가</button><button class="btn danger" onclick="deleteProject(${p.id})">사업 삭제</button></div></div>
+<div class="card"><div class="info-grid">
+<div><div class="mut">계약금액</div>${p.contractAmount?Number(p.contractAmount).toLocaleString("ko-KR")+"원":"미등록"}</div>
+<div><div class="mut">업체</div>${esc(p.vendor||"미확인")}</div>
+<div><div class="mut">계약·사업 기간</div>${esc(p.start)} ~ ${esc(p.end)}</div>
+<div><div class="mut">사업 분야</div>${esc(p.category)}</div>
+<div><div class="mut">현재 담당자</div>${esc(p.owner||"미등록")}</div>
+<div><div class="mut">감독관 직급 / 성명</div>${esc(p.supervisorGrade||"미등록")} / ${esc(p.supervisorName||"미등록")}</div>
+<div><div class="mut">대가지급주기</div>${esc(p.paymentCycle||"미등록")}</div>
+<div><div class="mut">팀명 / 예산과목</div>${esc(p.team||"미등록")} / ${esc(p.budgetAccount||"미등록")}</div>
+<div><div class="mut">비고</div>${esc(p.note||"없음")}</div>
+</div></div>
 <div class="highlight"><b style="display:block;margin-bottom:4px">알아둘 것</b><div>${esc(p.summary)} <span class="badge info">업무 참고</span></div></div>
+<div class="card"><div class="detail-title" style="margin:0 0 12px"><div><h2>업무 메모·특이사항</h2><p class="mut">구두 인수인계, 과거 발생 경위, 업체 안내 등 계약서만으로 알 수 없는 업무 맥락을 남깁니다.</p></div><button class="btn" onclick="openKnowledgeNoteModal(null,${p.id})">＋ 메모 추가</button></div>
+${knowledgeNotes.filter(n=>String(n.projectId)===String(p.id)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(n=>`<div class="ev"><div class="mut">${esc(n.date)}</div><div><b>${esc(n.title)}</b><div style="margin:5px 0">${esc(n.content)}</div><div class="mut">출처: ${esc(n.source)} · 확인 상태: ${esc(n.status)}${n.followup?" · 후속조치: "+esc(n.followup):""}</div><div class="action-row"><button class="btn secondary small" onclick="openKnowledgeNoteModal('${n.id}',${p.id})">수정</button><button class="btn danger small" onclick="deleteKnowledgeNote('${n.id}')">삭제</button></div></div></div>`).join("")||'<div class="empty">등록된 업무 메모가 없습니다.</div>'}
+${knowledgeNotes.filter(n=>String(n.projectId)===String(p.id)).length>5?'<button class="btn secondary small" onclick="setView(\'knowledge\')">전체 메모 보기</button>':""}
+</div>
 <div class="cols"><div class="stack">
 <section class="card"><h2 style="margin-bottom:14px">기록 추가</h2><form id="inlineMemo"><div class="form-grid">
 <div class="field"><label>유형</label><select name="type">${["사업 추진","결정","변경","업체 협의","운영","이슈","구전","업무 메모"].map(x=>`<option>${x}</option>`).join("")}</select></div>
@@ -193,10 +223,70 @@ $("#view").innerHTML=`<div class="mut"><a onclick="activeId=null;render()" style
 </div></div>`;
 $("#inlineMemo").onsubmit=e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target).entries());p.events.push(f);save();toast("기록이 저장되었습니다.");renderDetail()}
 }
+function deleteProject(id){
+ const p=projects.find(x=>x.id===id);
+ if(!p)return;
+ const historyCount=(p.events||[]).length;
+ const message=`"${p.name}" 사업을 삭제할까요?\\n\\n연결된 업무 히스토리 ${historyCount}건도 함께 삭제됩니다.\\n삭제 후에는 복구할 수 없으니, 필요하면 먼저 JSON 백업을 해주세요.`;
+ if(!confirm(message))return;
+ if(p.importKey){
+  const keys=new Set(JSON.parse(localStorage.getItem("aiStrategyDeletedImports")||"[]"));
+  keys.add(p.importKey);
+  localStorage.setItem("aiStrategyDeletedImports",JSON.stringify([...keys]));
+ }
+ projects=projects.filter(x=>x.id!==id);
+ save();
+ activeId=null;
+ toast("사업과 연결된 히스토리가 삭제되었습니다.");
+ render();
+}
 function openProject(id){activeId=id;renderDetail()}
 function renderTimeline(){let ev=allEvents();$("#view").innerHTML=pageTitle("전체 타임라인","모든 사업의 주요 결정, 변경, 협의와 운영 기록을 시간순으로 확인합니다.")+`<div class="card"><div class="timeline">${ev.map(e=>`<div class="ev"><div class="mut">${esc(e.date)}</div><div><span class="badge info">${esc(e.project)}</span> <span class="badge ${badge(e.type)}">${esc(e.type)}</span><div class="ev-title"><a onclick="openProject(${e.projectId})" style="color:#1D5FD1;cursor:pointer">${esc(e.title)}</a></div><div class="ev-body">${esc(e.body)}</div><div class="mut" style="margin-top:6px">${esc(e.source)} · ${esc(e.certainty)}</div></div></div>`).join("")}</div></div>`}
 function renderVendors(){let vendors=[...new Set(projects.map(p=>p.vendor))];$("#view").innerHTML=pageTitle("업체","업체별로 연결된 사업과 협의 이력을 모아봅니다.")+`<div class="card">${vendors.map(v=>`<div class="ev"><div class="mut">업체</div><div><b>${esc(v)}</b><div class="mut" style="margin:5px 0">${projects.filter(p=>p.vendor===v).map(p=>`<a onclick="openProject(${p.id})" style="color:#1D5FD1;cursor:pointer">${esc(p.name)}</a>`).join(" · ")}</div></div></div>`).join("")}</div>`}
 function renderHandover(){let ev=allEvents().filter(e=>e.certainty==="확인 필요");$("#view").innerHTML=pageTitle("Q&A 인수인계","과거 담당자에게 확인할 사항과 다음 담당자가 이어서 확인해야 할 내용을 모아봅니다.")+`<div class="card"><h2 style="margin-bottom:10px">확인이 필요한 기록 (${ev.length}건)</h2>${ev.map(e=>`<div class="ev"><div class="mut">${esc(e.date)}</div><div><b>${esc(e.title)}</b><div class="mut">${esc(e.project)} · ${esc(e.source)}</div><div class="ev-body" style="margin-top:5px">${esc(e.body)}</div><div class="action-row"><button class="btn secondary small" onclick="openProject(${e.projectId})">사업 상세 보기</button></div></div></div>`).join("")||'<div class="empty">확인이 필요한 기록이 없습니다.</div>'}</div>`}
+function renderKnowledge(){
+ const sorted=[...knowledgeNotes].sort((a,b)=>b.date.localeCompare(a.date));
+ const cards=sorted.map(n=>{
+  const project=projects.find(p=>String(p.id)===String(n.projectId));
+  return `<div class="card" style="margin-bottom:12px"><div class="row" style="grid-template-columns:1fr auto;align-items:start"><div><div class="mut">${esc(n.date)} · ${esc(n.category)}</div><h3 style="margin:5px 0">${esc(n.title)}</h3><div class="mut">${project?`연결 사업: ${esc(project.name)}`:"공통 업무 메모"}</div></div><span class="badge ${n.status==="확인 완료"?"ok":"hear"}">${esc(n.status)}</span></div><p style="white-space:pre-wrap;margin:12px 0">${esc(n.content)}</p><div class="mut">출처: ${esc(n.source||"미기재")}${n.evidence?" · 근거: "+esc(n.evidence):""}</div>${n.followup?`<div class="highlight" style="margin-top:10px"><b>후속 조치</b><div>${esc(n.followup)}</div></div>`:""}<div class="action-row"><button class="btn secondary small" onclick="openKnowledgeNoteModal('${n.id}')">수정</button><button class="btn danger small" onclick="deleteKnowledgeNote('${n.id}')">삭제</button></div></div>`;
+ }).join("");
+ $("#view").innerHTML=pageTitle("업무 메모·특이사항","구두로 전달받은 내용, 과거 비용 발생 경위, 업체와의 협의 등 문서에 남지 않는 업무 지식을 기록합니다.")+
+ `<div class="highlight"><b>이 메뉴는 무엇을 기록하나요?</b><div>업무 히스토리가 '언제 무슨 일이 있었는지'를 기록한다면, 업무 메모는 '왜 그런 일이 생겼고 다음 담당자가 무엇을 알아야 하는지'를 기록합니다. 확인되지 않은 내용은 확인 상태를 표시해 사실과 전달 내용을 구분하세요.</div></div>
+ <div class="card"><h2 style="margin-bottom:12px">새 업무 메모 작성</h2><form id="knowledgeNoteForm"><div class="form-grid">
+ <div class="field full"><label>제목 *</label><input name="title" required placeholder="예: 2024년 발생 클라우드 크레딧 관련 사항"></div>
+ <div class="field"><label>관련 사업</label><select name="projectId"><option value="">공통 업무 메모 (사업 미연결)</option>${projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></div>
+ <div class="field"><label>기록일</label><input name="date" value="${new Date().getFullYear()}.${String(new Date().getMonth()+1).padStart(2,"0")}" placeholder="2026.12"></div>
+ <div class="field"><label>메모 유형</label><select name="category">${["구두 인수인계","비용·정산","업체 안내","운영 특이사항","과거 경위","주의사항","기타"].map(x=>`<option>${x}</option>`).join("")}</select></div>
+ <div class="field"><label>확인 상태</label><select name="status">${["확인 필요","일부 확인","확인 완료"].map(x=>`<option>${x}</option>`).join("")}</select></div>
+ <div class="field full"><label>내용 *</label><textarea name="content" required placeholder="누가 어떤 내용을 전달했는지, 언제 발생한 일인지, 현재 알고 있는 사실과 모르는 부분을 구분해 기록하세요."></textarea></div>
+ <div class="field"><label>정보 출처</label><select name="source">${["기존 담당자 구두 전달","업체 구두 안내","업체 이메일","고지서·청구서","전자결재·공문","기타"].map(x=>`<option>${x}</option>`).join("")}</select></div>
+ <div class="field"><label>근거 자료 위치</label><input name="evidence" placeholder="메일 제목, 문서번호, 파일 경로 등"></div>
+ <div class="field full"><label>다음 담당자 후속 조치</label><textarea name="followup" placeholder="예: 업체에 잔여 크레딧 발생 시점과 현재 잔액 확인"></textarea></div>
+ </div><div class="action-row"><button class="btn" type="submit">메모 저장</button></div></form></div>
+ <h2 style="margin:18px 0 10px">등록된 메모 (${knowledgeNotes.length}건)</h2>${cards||'<div class="card empty">아직 등록된 업무 메모가 없습니다. 구두로 전달받은 내용부터 기록해 보세요.</div>'}`;
+ const form=$("#knowledgeNoteForm");
+ form.onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(form).entries());knowledgeNotes.push({id:"kn_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),...f});saveKnowledgeNotes();toast("업무 메모가 저장되었습니다.");renderKnowledge()};
+}
+function openKnowledgeNoteModal(noteId=null,defaultProjectId=""){
+ const n=noteId?knowledgeNotes.find(x=>x.id===noteId):{};
+ openModal(noteId?"업무 메모 수정":"업무 메모 추가",`<form id="knowledgeEditForm"><div class="form-grid">
+ <div class="field full"><label>제목 *</label><input name="title" required value="${esc(n.title||"")}"></div>
+ <div class="field"><label>관련 사업</label><select name="projectId"><option value="">공통 업무 메모</option>${projects.map(p=>`<option value="${p.id}" ${(String(n.projectId||defaultProjectId)===String(p.id))?"selected":""}>${esc(p.name)}</option>`).join("")}</select></div>
+ <div class="field"><label>기록일</label><input name="date" value="${esc(n.date||new Date().getFullYear()+"."+String(new Date().getMonth()+1).padStart(2,"0"))}"></div>
+ <div class="field"><label>메모 유형</label><select name="category">${["구두 인수인계","비용·정산","업체 안내","운영 특이사항","과거 경위","주의사항","기타"].map(x=>`<option ${n.category===x?"selected":""}>${x}</option>`).join("")}</select></div>
+ <div class="field"><label>확인 상태</label><select name="status">${["확인 필요","일부 확인","확인 완료"].map(x=>`<option ${n.status===x?"selected":""}>${x}</option>`).join("")}</select></div>
+ <div class="field full"><label>내용 *</label><textarea name="content" required>${esc(n.content||"")}</textarea></div>
+ <div class="field"><label>정보 출처</label><select name="source">${["기존 담당자 구두 전달","업체 구두 안내","업체 이메일","고지서·청구서","전자결재·공문","기타"].map(x=>`<option ${n.source===x?"selected":""}>${x}</option>`).join("")}</select></div>
+ <div class="field"><label>근거 자료 위치</label><input name="evidence" value="${esc(n.evidence||"")}"></div>
+ <div class="field full"><label>다음 담당자 후속 조치</label><textarea name="followup">${esc(n.followup||"")}</textarea></div>
+ </div><div class="action-row"><button class="btn" type="submit">저장</button></div></form>`);
+ $("#knowledgeEditForm").onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target).entries());if(noteId){knowledgeNotes=knowledgeNotes.map(x=>x.id===noteId?{...x,...f}:x)}else{knowledgeNotes.push({id:"kn_"+Date.now(),...f})}saveKnowledgeNotes();closeModal();toast("업무 메모가 저장되었습니다.");if(activeId)renderDetail();else renderKnowledge()};
+}
+function deleteKnowledgeNote(noteId){
+ const n=knowledgeNotes.find(x=>x.id===noteId);if(!n)return;
+ if(!confirm(`"${n.title}" 메모를 삭제할까요? 삭제 후 복구할 수 없습니다.`))return;
+ knowledgeNotes=knowledgeNotes.filter(x=>x.id!==noteId);saveKnowledgeNotes();toast("업무 메모를 삭제했습니다.");if(activeId)renderDetail();else renderKnowledge();
+}
 function renderAdmin(){$("#view").innerHTML=pageTitle("관리","업무 아카이브의 기본 정보를 관리합니다.")+`<div class="card"><h2>저장 및 보안 안내</h2><p class="mut" style="margin-top:10px;line-height:1.8">현재 버전은 테스트용으로 이 브라우저의 로컬 저장소에 데이터를 저장합니다. 같은 PC·브라우저에서만 확인할 수 있으며, 여러 직원이 함께 사용하는 서버형 시스템은 아닙니다. 실제 업무 적용 전에는 내부 정보보안 검토, 접근권한, 백업 및 서버 저장 방식 검토가 필요합니다.</p><div class="action-row"><button class="btn secondary" onclick="exportData()">데이터 백업(JSON)</button><button class="btn secondary" onclick="openProjectModal()">＋ 사업 등록</button></div></div>`}
 
 function renderAI(){
@@ -241,7 +331,7 @@ async function handleDocFile(file){
    else {toast("현재는 HWPX, DOCX, TXT, MD, CSV 파일을 지원합니다.");return}
    if(!text.trim())throw new Error("문서에서 텍스트를 찾지 못했습니다.");
    $("#aiDocText").value=text;
-   $("#aiDocResult").textContent="문서를 읽었습니다. 사업사업정보 추출하기를 눌러주세요.";
+   $("#aiDocResult").textContent="문서를 읽었습니다. 사업정보 추출하기를 눌러주세요.";
    toast("문서를 읽었습니다. 핵심 사업정보를 추출할 수 있습니다.");
  }catch(err){toast(err.message||"문서를 읽지 못했습니다.");}
 }
@@ -276,7 +366,7 @@ async function readOfficeZipText(file,ext){
        const nodes=Array.from(p.getElementsByTagName(ext==="docx"?"w:t":"hp:t"));
        return nodes.map(x=>x.textContent||"").join("").trim();
      }).filter(Boolean);
-     if(paragraphTexts.length)parts.push(paragraphTexts.join("\\n"));
+     if(paragraphTexts.length)parts.push(paragraphTexts.join("\n"));
      else{
        const nodes=Array.from(xml.getElementsByTagName(ext==="docx"?"w:t":"hp:t"));
        const fallback=nodes.map(x=>x.textContent||"").filter(Boolean).join(" ");
@@ -285,7 +375,7 @@ async function readOfficeZipText(file,ext){
    }
    pos+=46+nlen+elen+clen;
  }
- return parts.join("\\n");
+ return parts.join("\n");
 }
 function clearDocContent(){
  const textArea=$("#aiDocText");
@@ -302,52 +392,102 @@ function clearDocContent(){
 }
 
 function extractDocInfo(){
- const raw=$("#aiDocText").value.trim();
- if(!raw){toast("문서를 먼저 업로드해 주세요.");return}
- const text=raw.replace(/\r/g,"").replace(/[ \t]+/g," ").replace(/\n[ \t]+/g,"\n").trim();
- const lines=text.split(/\n+/).map(s=>s.trim()).filter(Boolean);
- const flat=lines.join(" ");
- const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const tidy=s=>String(s||"").replace(/^[\s:：\-·。、]+/,"").replace(/\s+/g," ").trim().replace(/[;,，、]+$/,"");
- const findLabel=(labels)=>{
-   const label=labels.join("|");
-   // Prefer a paragraph/line beginning with a label, but also accept numbered or inline headings.
-   const patterns=[
-     new RegExp("(?:^|\\\\n)\\\\s*(?:(?:제)?\\\\d+(?:[.、)조]|\\\\s+))*\\\\s*(?:"+label+")\\\\s*[:：]?\\\\s*([^\\\\n]{1,180})","i"),
-     new RegExp("(?:"+label+")\\\\s*[:：]\\\\s*([^\\\\n]{1,180})","i"),
-     new RegExp("(?:"+label+")\\\\s+([^\\\\n]{2,140}?)(?=\\\\s+(?:[가-하]\\\\.|\\\\d+[.)]|제\\\\d+조|[A-Z가-힣]{2,12}\\\\s*[:：])|$)","i")
-   ];
-   for(const re of patterns){const m=text.match(re);if(m&&m[1])return tidy(m[1]).slice(0,180)}
-   return "";
+ const raw=($('#aiDocText')?.value||'').trim();
+ if(!raw){toast('문서를 먼저 업로드해 주세요.');return}
+ // 일부 기존 파일은 줄바꿈이 실제 개행이 아닌 문자 "\\n"으로 저장되어 있어 함께 복원합니다.
+ const normalized=raw.replace(/\\r/g,'').replace(/\\n/g,'\n').replace(/\r/g,'\n').replace(/[\u00a0\u3000]/g,' ').replace(/[ \t]+/g,' ');
+ const lines=normalized.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const unique=[]; const seen=new Set();
+ for(const line of lines){const key=line.replace(/\s+/g,'');if(key&&!seen.has(key)){seen.add(key);unique.push(line)}}
+ const text=unique.join('\n');
+ const flat=text.replace(/\s+/g,' ');
+ const escHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const clean=v=>String(v||'').replace(/^[\s:：\-·。、]+/,'').replace(/[\s·。、]+$/,'').replace(/\s+/g,' ').trim();
+ const exactLine=(re)=>unique.find(x=>re.test(x))||'';
+ const firstCapture=(re,source=text)=>{const m=source.match(re);return m?clean(m[1]||''):''};
+ const trimHeading=v=>clean(v).replace(/^(?:[가-힣]|\d+)\s*[.、)]\s*/,'').replace(/\s*과업지시서\s*\d*$/,'').trim();
+ // 사업명은 표지의 독립된 제목 행만 사용합니다. 긴 서술문은 제목으로 채택하지 않습니다.
+ let projectName='';
+ for(const line of unique.slice(0,20)){
+   const c=trimHeading(line);
+   if(/^20\d{2}년/.test(c)&&/(유지관리|구축|고도화|운영|개선|전환|용역)/.test(c)&&c.length>=8&&c.length<=55&&!/과업지시서/.test(c)){
+     projectName=c;break;
+   }
+ }
+ // 과업명은 '1. 과업명' 다음에 나오는 가. 항목을 우선합니다.
+ let taskName='';
+ const taskHeadingIndex=unique.findIndex(x=>/^\s*1\s*[.、)]\s*과업명\s*$/.test(x)||/^과업명\s*$/.test(x));
+ if(taskHeadingIndex>=0){
+   for(const line of unique.slice(taskHeadingIndex+1,taskHeadingIndex+4)){
+     if(/수원도시공사/.test(line)&&/용역|유지관리|운영/.test(line)){taskName=trimHeading(line);break;}
+   }
+ }
+ if(!taskName){
+   const m=flat.match(/(?:과업명|용역명)\s*[:：]\s*([^。\n]{5,100}?)(?=\s*(?:2\.|과업 목적|3\.|과업기간))/);
+   if(m)taskName=clean(m[1]);
+ }
+ // 기간은 과업기간 행에서만 읽어 표지의 작성일과 혼동하지 않습니다.
+ let period='';
+ const periodLine=exactLine(/과업기간|사업기간|계약기간|용역기간|수행기간/);
+ if(periodLine){
+   const m=periodLine.match(/20\d{2}\s*년?\s*\d{1,2}\s*월?\s*\d{1,2}\s*일?\s*(?:부터|~|∼|～|-|에서)\s*20\d{2}\s*년?\s*\d{1,2}\s*월?\s*\d{1,2}\s*일?/);
+   if(m)period=clean(m[0]);
+ }
+ if(!period){
+   const m=flat.match(/(?:과업기간|사업기간|계약기간|용역기간|수행기간)\s*[:：]?\s*(20\d{2}년?\s*\d{1,2}월?\s*\d{1,2}일?\s*(?:부터|~|∼|～|-|에서)\s*20\d{2}년?\s*\d{1,2}월?\s*\d{1,2}일?)/);
+   if(m)period=clean(m[1]);
+ }
+ // 발주기관은 '이하 발주기관' 정의 문장의 기관명만 추출합니다.
+ let client=firstCapture(/([가-힣]{2,20}(?:도시공사|공사|공단|시청|군청|구청|재단))\s*\(이하\s*[“"]?발주기관/);
+ if(!client)client=firstCapture(/(?:발주기관|발주처|수요기관)\s*[:：]\s*([가-힣]{2,30}(?:공사|공단|시청|군청|구청|재단))/);
+ // 담당 부서는 표지의 기관명과 부서명이 같은 행에 있을 때만 추출합니다.
+ let department='';
+ const deptLine=exactLine(/수원도시공사.*(?:기획처|정보전략처|경영지원처|사업운영처)/);
+ if(deptLine){const m=deptLine.match(/(?:기획처|정보전략처|경영지원처|사업운영처|[가-힣]{2,8}(?:처|부|팀))/);if(m)department=m[0];}
+ if(!department){const m=flat.match(/(?:담당부서|주관부서|소관부서)\s*[:：]?\s*([가-힣]{2,10}(?:처|부|팀))/);if(m)department=m[1];}
+ // 명시적인 금액 라벨에 붙은 값만 인정합니다.
+ let amount='';
+ const amountLine=exactLine(/계약\s*금액|계약\s*총액/);
+ if(amountLine){const m=amountLine.match(/(?:계약\s*금액|계약\s*총액)\s*[:：]?\s*(금?\s*[\d,]+\s*원?)/);if(m)amount=clean(m[1]);}
+ // '유지관리계약업체' 같은 일반 서술어를 업체명으로 오인하지 않도록 명시 라벨만 허용합니다.
+ let vendor='';
+ const vendorLine=exactLine(/^\s*(?:계약상대자|수행업체|업체명)\s*[:：]/);
+ if(vendorLine){const m=vendorLine.match(/(?:계약상대자|수행업체|업체명)\s*[:：]\s*(.{2,50})/);if(m)vendor=clean(m[1]);}
+ let method='';
+ const methodLine=exactLine(/^\s*(?:계약방법|계약방식|조달방법|조달방식)\s*[:：]/);
+ if(methodLine){const m=methodLine.match(/(?:계약방법|계약방식|조달방법|조달방식)\s*[:：]\s*(.{2,50})/);if(m)method=clean(m[1]);}
+ // 대상·목적은 제목 행 다음의 짧은 본문 행을 모읍니다.
+ let target='';
+ const targetIdx=unique.findIndex(x=>/^\s*4\s*[.、)]\s*유지관리 대상\s*$/.test(x)||/^유지관리 대상\s*$/.test(x));
+ if(targetIdx>=0){const next=unique.slice(targetIdx+1,targetIdx+3).find(x=>x.length<100&&!/^Ⅱ|^Ⅲ|^\d+\s*[.、)]/.test(x));if(next)target=trimHeading(next);}
+ let purpose='';
+ const purposeIdx=unique.findIndex(x=>/^\s*2\s*[.、)]\s*과업 목적\s*$/.test(x)||/^과업 목적\s*$/.test(x));
+ if(purposeIdx>=0){purpose=unique.slice(purposeIdx+1,purposeIdx+3).filter(x=>x.length<180&&!/^\d+\s*[.、)]/.test(x)).join(' ');purpose=clean(purpose).slice(0,220);}
+ let tasks='';
+ const detailIdx=unique.findIndex(x=>/과업 요구 상세 내용/.test(x));
+ if(detailIdx>=0){tasks=unique.slice(detailIdx+1,detailIdx+5).filter(x=>x.length<220&&!/^Ⅲ|^Ⅳ/.test(x)).join(' ');tasks=clean(tasks).slice(0,260);}
+ const evidence={
+   '사업명':projectName?unique.find(x=>trimHeading(x)===projectName)||'':'',
+   '과업명':taskName?unique.find(x=>x.includes(taskName))||'':'',
+   '계약금액':amount?amountLine:'',
+   '과업기간':period?periodLine:'',
+   '계약업체':vendor?vendorLine:'',
+   '발주기관':client?unique.find(x=>x.includes(client)&&/발주기관/.test(x))||'':'',
+   '담당 부서':department?deptLine:'',
+   '계약방식':method?methodLine:'',
+   '유지관리 대상':target?unique[targetIdx+1]||'':'',
+   '사업 목적':purpose?unique.slice(purposeIdx+1,purposeIdx+3).join(' / '):'',
+   '주요 과업내용':tasks?unique.slice(detailIdx+1,detailIdx+3).join(' / '):''
  };
- const findMoney=()=>{
-   const labelled=flat.match(/(?:계약금액|계약\s*금액|사업비|총\s*사업비|예정금액|추정금액|용역금액|과업금액|계약\s*총액)[^0-9금]{0,35}(금?\s*[\d,]+\s*원?)/i);
-   if(labelled)return tidy(labelled[1]);
-   const korean=flat.match(/금\s*[\d,]+\s*원(?:\s*\([^)]*\))?/);
-   return korean?tidy(korean[0]):"";
- };
- const name=findLabel(["과업명","사업명","용역명","계약명"]);
- const amount=findMoney();
- const period=findLabel(["과업기간","사업기간","계약기간","용역기간","수행기간"]);
- const vendor=findLabel(["계약상대자","수행업체","계약업체","업체명"]);
- const client=findLabel(["발주기관","발주처","수요기관","발주부서"]);
- const method=findLabel(["계약방법","계약방식","조달방법","조달방식"]);
- const target=findLabel(["사업대상","과업대상","유지관리 대상","대상 시스템"]);
- const purpose=findLabel(["과업 목적","사업 목적","추진 목적"]);
- const task=findLabel(["주요 과업내용","과업내용","과업 내용","사업내용","용역내용"]);
- const dateMatch=flat.match(/20\d{2}[.년/-]\s*\d{1,2}[.월/-]\s*\d{1,2}일?\s*(?:부터|~|∼|～|-)\s*20\d{2}[.년/-]\s*\d{1,2}[.월/-]\s*\d{1,2}일?/);
  const fields=[
-   ["사업명",name],["계약금액",amount],["계약·과업기간",period|| (dateMatch?tidy(dateMatch[0]):"")],
-   ["계약상대자(업체)",vendor],["발주기관",client],["계약·조달 방식",method],
-   ["사업·과업 대상",target],["사업 목적",purpose],["주요 과업내용",task]
+  ['사업명',projectName],['과업명',taskName],['계약금액',amount],['과업기간',period],['계약업체',vendor],['발주기관',client],['담당 부서',department],['계약방식',method],['유지관리 대상',target],['사업 목적',purpose],['주요 과업내용',tasks]
  ];
- $("#aiDocResult").innerHTML=
-   '<div class="ai-extract-grid">'+fields.map(([label,value])=>
-     '<div class="ai-extract-item '+(["사업 목적","주요 과업내용"].includes(label)?"full":"")+'">'+
-     '<div class="ai-extract-label">'+escapeHtml(label)+'</div>'+
-     '<div class="ai-extract-value '+(value?"":"missing")+'">'+escapeHtml(value||"문서에서 확인되지 않음")+'</div></div>'
-   ).join("")+'</div>'+
-   '<div class="ai-extract-foot">※ 자동 추출 초안입니다. 문서의 표·항목명 표기 방식에 따라 누락될 수 있으므로 계약금액과 기간은 원문으로 확인해 주세요. 문서 원문은 이 화면에 표시하지 않습니다.</div>';
+ const cards=fields.map(([label,value])=>{
+   const found=!!value; const ev=evidence[label]||'';
+   return `<div class="ai-extract-item ${['사업 목적','주요 과업내용'].includes(label)?'full':''}"><div class="ai-extract-label">${escHtml(label)} <span class="badge ${found?'success':'warning'}" style="margin-left:5px">${found?'추출됨':'미확인'}</span></div><div class="ai-extract-value ${found?'':'missing'}">${escHtml(value||'문서에서 확인되지 않음')}</div>${found&&ev?`<div class="mut" style="font-size:11px;margin-top:5px">근거: ${escHtml(ev.slice(0,100))}</div>`:''}</div>`;
+ }).join('');
+ const extracted=fields.filter(x=>x[1]).length;
+ $('#aiDocResult').innerHTML=`<div class="mut" style="margin-bottom:10px">문단 구분과 항목별 라벨을 기준으로 분석했습니다. ${extracted}/${fields.length}개 항목 추출</div><div class="ai-extract-grid">${cards}</div><div class="ai-extract-foot">※ 규칙 기반 추출 결과입니다. 근거가 확인되는 항목만 표시하며, 업체명·금액·계약방식은 명시적으로 기재된 경우에만 추출합니다. 저장 전 원문과 대조해 주세요.</div>`;
 }
 function structureMemo(){
  const t=$("#aiMemoText").value.trim();if(!t){toast("업무 메모를 입력해 주세요.");return}
@@ -357,7 +497,26 @@ function structureMemo(){
 function makeHandoverSummary(){
  const p=projects.find(x=>String(x.id)===$("#aiProjectSelect").value);if(!p)return;
  const ev=(p.events||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
- $("#aiHandoverResult").textContent=`사업명: ${p.name}\n업체: ${p.vendor||"미입력"}\n담당자: ${p.owner||"미입력"}\n기간: ${(p.start||"미입력")+" ~ "+(p.end||"미입력")}\n상태: ${p.status||"미입력"}\n\n사업 개요: ${p.summary||"기록 없음"}\n\n주요 히스토리:\n${ev.length?ev.map(e=>`• ${e.date} [${e.type}] ${e.title} — ${e.body}`).join("\n"):"등록된 히스토리가 없습니다."}\n\n다음 담당자 확인사항:\n${ev.filter(e=>e.certainty==="확인 필요").map(e=>"• "+e.title).join("\n")||"• 미확인 사항으로 표시된 기록 없음"}\n\n※ 저장된 아카이브 데이터의 단순 취합입니다. 최신 현황과 누락 여부를 확인하세요.`;
+ const pending=ev.filter(e=>e.certainty==="확인 필요");
+ const lines=[
+  `사업명: ${p.name}`,
+  `업체: ${p.vendor||"미입력"}`,
+  `담당자: ${p.owner||"미입력"}`,
+  `기간: ${(p.start||"미입력")+" ~ "+(p.end||"미입력")}`,
+  `상태: ${p.status||"미입력"}`,
+  "",
+  "사업 개요",
+  p.summary||"기록 없음",
+  "",
+  "주요 히스토리",
+  ...(ev.length?ev.map(e=>`• ${e.date} [${e.type}] ${e.title}\n  ${e.body}`):["등록된 히스토리가 없습니다."]),
+  "",
+  "다음 담당자 확인사항",
+  ...(pending.length?pending.map(e=>`• ${e.title}`):["• 미확인 사항으로 표시된 기록 없음"]),
+  "",
+  "※ 저장된 아카이브 데이터의 단순 취합입니다. 최신 현황과 누락 여부를 확인하세요."
+ ];
+ $("#aiHandoverResult").textContent=lines.join("\n");
 }
 function searchArchive(){
  const q=$("#aiSearchInput").value.trim().toLowerCase();if(!q){toast("검색어를 입력해 주세요.");return}
@@ -365,7 +524,7 @@ function searchArchive(){
  $("#aiSearchResult").textContent=hits.length?hits.join("\n\n"):"일치하는 기록이 없습니다.";
 }
 
-function render(){if(activeId)return renderDetail();if(currentView==="projects")renderList();else if(currentView==="home")renderHome();else if(currentView==="timeline")renderTimeline();else if(currentView==="vendors")renderVendors();else if(currentView==="handover")renderHandover();else if(currentView==="ai")renderAI();else renderAdmin()}
+function render(){if(activeId)return renderDetail();if(currentView==="projects")renderList();else if(currentView==="home")renderHome();else if(currentView==="timeline")renderTimeline();else if(currentView==="vendors")renderVendors();else if(currentView==="knowledge")renderKnowledge();else if(currentView==="handover")renderHandover();else if(currentView==="ai")renderAI();else renderAdmin()}
 function openModal(title,body){$("#modalTitle").textContent=title;$("#modalBody").innerHTML=body;$("#overlay").classList.add("show")}
 function closeModal(){$("#overlay").classList.remove("show")}
 $("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeModal()});
@@ -375,8 +534,15 @@ function openProjectModal(id=null){let p=id?projects.find(x=>x.id===id):{};openM
 <div class="field"><label>업체</label><input name="vendor" value="${esc(p.vendor||"")}" placeholder="업체명 또는 확인 필요"></div>
 <div class="field"><label>시작일</label><input name="start" value="${esc(p.start||"")}" placeholder="2026.01"></div>
 <div class="field"><label>종료일</label><input name="end" value="${esc(p.end||"")}" placeholder="2027.12 또는 운영 중"></div>
-<div class="field"><label>상태</label><select name="status">${["진행중","종료 예정","종료","검토 중","확인 필요"].map(x=>`<option ${p.status===x?"selected":""}>${x}</option>`).join("")}</select></div>
+<div class="field"><label>상태</label><select name="status">${["진행중","계약 예정","종료 예정","종료","검토 중","확인 필요"].map(x=>`<option ${p.status===x?"selected":""}>${x}</option>`).join("")}</select></div>
+<div class="field"><label>계약금액(원)</label><input name="contractAmount" type="number" min="0" value="${esc(p.contractAmount||"")}" placeholder="예: 3972000"></div>
 <div class="field"><label>현재 담당자</label><input name="owner" value="${esc(p.owner||"AI전략팀")}" placeholder="담당자"></div>
+<div class="field"><label>감독관 직급</label><input name="supervisorGrade" value="${esc(p.supervisorGrade||"")}" placeholder="예: 일반7급"></div>
+<div class="field"><label>감독관 성명</label><input name="supervisorName" value="${esc(p.supervisorName||"")}" placeholder="성명"></div>
+<div class="field"><label>대가지급주기</label><select name="paymentCycle">${["","월별","분기별","반기별","연간","일시불","기타"].map(x=>`<option value="${x}" ${p.paymentCycle===x?"selected":""}>${x||"선택"}</option>`).join("")}</select></div>
+<div class="field"><label>팀명</label><input name="team" value="${esc(p.team||"")}" placeholder="예: AI전략팀"></div>
+<div class="field"><label>예산과목</label><input name="budgetAccount" value="${esc(p.budgetAccount||"")}" placeholder="예: 수선유지비"></div>
+<div class="field"><label>비고</label><input name="note" value="${esc(p.note||"")}" placeholder="특이사항"></div>
 <div class="field"><label>이전 담당자</label><input name="previousOwner" value="${esc(p.previousOwner||"")}" placeholder="이전 담당자"></div>
 <div class="field full"><label>사업 추진 배경 및 개요</label><textarea name="summary" placeholder="이 사업을 왜 시작했는지, 현재 어떤 상태인지 작성하세요.">${esc(p.summary||"")}</textarea></div>
 </div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">취소</button><button class="btn" type="submit">저장</button></div></form>`);
